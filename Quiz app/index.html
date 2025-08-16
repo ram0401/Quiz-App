@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="welcome-section">
+                <h1>🎯 Quiz App</h1>
+                <p>Test your knowledge across different domains!</p>
+                
+                <div class="name-input-section">
+                    <label for="userName">Enter your name:</label>
+                    <input type="text" id="userName" placeholder="Your name here..." maxlength="30">
+                    <button id="startBtn" class="btn btn-primary">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Domain Selection Screen -->
+        <div id="domainScreen" class="screen">
+            <div class="header">
+                <h2>Welcome, <span id="userNameDisplay"></span>! 👋</h2>
+                <p>Choose your quiz domain:</p>
+            </div>
+            
+            <div class="domain-options">
+                <div class="domain-card" data-domain="gk">
+                    <div class="domain-icon">🧠</div>
+                    <h3>General Knowledge</h3>
+                    <p>Test your knowledge about the world</p>
+                </div>
+                
+                <div class="domain-card" data-domain="programming">
+                    <div class="domain-icon">💻</div>
+                    <h3>Programming</h3>
+                    <p>Challenge your coding knowledge</p>
+                </div>
+                
+                <div class="domain-card" data-domain="mythology">
+                    <div class="domain-icon">🏛️</div>
+                    <h3>Indian Hindu Mythology</h3>
+                    <p>Explore ancient stories and legends</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficultyScreen" class="screen">
+            <div class="header">
+                <h2>Domain: <span id="domainDisplay"></span></h2>
+                <p>Select difficulty level:</p>
+            </div>
+            
+            <div class="difficulty-options">
+                <div class="difficulty-card" data-difficulty="easy">
+                    <div class="difficulty-icon">🟢</div>
+                    <h3>Easy</h3>
+                    <p>5 basic questions</p>
+                </div>
+                
+                <div class="difficulty-card" data-difficulty="medium">
+                    <div class="difficulty-icon">🟡</div>
+                    <h3>Medium</h3>
+                    <p>5 moderate questions</p>
+                </div>
+                
+                <div class="difficulty-card" data-difficulty="hard">
+                    <div class="difficulty-icon">🔴</div>
+                    <h3>Hard</h3>
+                    <p>5 challenging questions</p>
+                </div>
+            </div>
+            
+            <button id="backToDomainBtn" class="btn btn-secondary">← Back to Domains</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">Question <span id="currentQuestionNum">1</span> of 5</div>
+            </div>
+            
+            <div class="question-container">
+                <h3 id="questionText"></h3>
+                
+                <div class="options-container">
+                    <div class="option" data-option="A">
+                        <span class="option-label">A</span>
+                        <span class="option-text" id="optionA"></span>
+                    </div>
+                    <div class="option" data-option="B">
+                        <span class="option-label">B</span>
+                        <span class="option-text" id="optionB"></span>
+                    </div>
+                    <div class="option" data-option="C">
+                        <span class="option-label">C</span>
+                        <span class="option-text" id="optionC"></span>
+                    </div>
+                    <div class="option" data-option="D">
+                        <span class="option-label">D</span>
+                        <span class="option-text" id="optionD"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-navigation">
+                <button id="nextBtn" class="btn btn-primary" disabled>Next Question</button>
+                <button id="submitBtn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+            </div>
+            
+            <button id="backToDifficultyBtn" class="btn btn-secondary">← Back to Difficulty</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <h2>Quiz Complete! 🎉</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="finalScore">0</span>/5
+                    </div>
+                </div>
+                
+                <div class="result-message">
+                    <h3 id="resultTitle"></h3>
+                    <p id="resultDescription"></p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                    <button id="newQuizBtn" class="btn btn-success">New Quiz</button>
+                    <button id="homeBtn" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
